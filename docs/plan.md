@@ -3,7 +3,7 @@
 > **What this document is for:** It answers *how will we build it?* It turns the requirements in `spec.md` into a technical design, and it is agreed before any code is written.
 
 Status: Approved
-Last updated: 2026-10-09
+Last updated: 2026-12-18
 
 This document is the record of design decisions for this project. It says how the requirements in spec.md are met, and why that way. It does not restate requirements: it refers to them by section, such as "spec section 6.2". It was split out of spec.md on 2026-09-29. Keep it updated as decisions change.
 
@@ -456,6 +456,9 @@ Adding a push or email alert later is a small change. An Azure Monitor alert on 
 | HTTP test trigger | A function key gives the protection required by spec section 6.7. The key is sent in the `x-functions-key` header, not the URL, so it does not appear in browser history or logs of URLs. |
 | HTTPS | HTTPS Only is on for the Function App, so the function key is never sent unencrypted. |
 | Logging the token | Check at code review that the `scantoken` is never logged. One narrow test covers the logs on the API path — see section 7.6. |
+| Dependency updates | `.github/dependabot.yml`. Each Monday at 07:00 London time, Dependabot proposes updates to the NuGet packages and the GitHub Actions. A version must be 7 days old first. The owner reviews and merges each pull request. A merge deploys, so the times in spec section 9 apply. |
+| Security updates | Dependabot proposes a fix for a vulnerable NuGet package without the 7-day wait, in one grouped pull request. The owner turns this on in the repository settings. |
+| Versions updated by hand | Major versions of `Microsoft.Extensions.*`. They follow the .NET version in the project files, so they move together with it. |
 
 ---
 
